@@ -8,7 +8,7 @@
     "footer footer footer"
     ;
     gap: 2px;
-    min-height: 90vh;    
+    min-height: 80vh;    
 }
 
 .header{
@@ -32,7 +32,7 @@
     background-color: bisque;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(4,1fr);
+    grid-template-rows: repeat(auto-fit, minmax(0,1fr));
     grid-template-areas: 
     "kpi-grid"
     "chart-principal"
@@ -67,10 +67,20 @@
 }
 .chart-principal{grid-area: chart-principal;border-style: solid;}
 .tabla{
+    width: 100%;
+    border-collapse: collapse;
     grid-area: tabla;
     border-style: solid;
     overflow: auto;
     min-width: 0;
+}
+th,td{
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;    
+}
+thead{
+    background-color: blue;
 }
 .mini-card{
     grid-area: mini-card;
